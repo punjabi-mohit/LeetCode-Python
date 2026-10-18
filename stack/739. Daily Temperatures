@@ -1,0 +1,15 @@
+"""  """
+
+from collections import deque
+
+class Solution:
+    def dailyTemperatures(self, temperatures: list[int]) -> list[int]:
+        res =[0] * len(temperatures)
+        st = deque()
+
+        for j,i in enumerate(temperatures):
+            while st and temperatures[st[-1]]<i:
+                k = st.pop()
+                res[k] = j - k
+            st.append(j)
+        return res
